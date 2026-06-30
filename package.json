@@ -1,0 +1,19 @@
+{
+  "name": "autofill-extension",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "npm run bundle && npm run copy-static",
+    "bundle": "esbuild src/content.ts --bundle --outfile=dist/content.js --format=iife && esbuild src/popup/popup.ts --bundle --outfile=dist/popup/popup.js --format=iife",
+    "copy-static": "mkdir -p dist/popup && cp manifest.json dist/ && cp src/popup/popup.html src/popup/popup.css dist/popup/",
+    "watch": "esbuild src/content.ts --bundle --outfile=dist/content.js --format=iife --watch & esbuild src/popup/popup.ts --bundle --outfile=dist/popup/popup.js --format=iife --watch"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^9.9.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "esbuild": "^0.21.5",
+    "typescript": "^5.4.5"
+  }
+}

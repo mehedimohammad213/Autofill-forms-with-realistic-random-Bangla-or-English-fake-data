@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Language Autofill</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Autofill</h1>
+      <label for="language">Language</label>
+      <select id="language">
+        <option value="english">English</option>
+        <option value="bangla">Bangla (বাংলা)</option>
+      </select>
+
+      <button id="autofill-btn" type="button">Generate &amp; autofill</button>
+      <p class="hint">New random data every click</p>
+      <p id="status" class="status" aria-live="polite"></p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
